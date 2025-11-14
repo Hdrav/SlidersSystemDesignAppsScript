@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+
+    <style>
+      /*
+     .slider-field {
+        margin: 0 0% 0 0;
+      }*/
+      
+      body.is-loading {
+        cursor: progress;
+      }
+      /* disabled style */
+      input[type="range"][disabled],
+      button[disabled] {
+        opacity: .5;
+        cursor: not-allowed;
+      }
+
+      .button-load {
+        height: 3em;
+        width: 38%;
+      }
+
+      #view{
+        display: inline;
+      }
+
+      ul{
+        list-style-type: none;
+      }
+
+      #button-load-list li{
+        margin-bottom: 10px;
+      }
+
+      .slider-field label {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 6px;      
+        font-weight: 600; 
+      }
+    
+      .slider-field label > * + *{
+        margin-right:30%
+      }
+      
+      span{
+        font-family:"Lexend"
+      }
+
+    </style>
+  </head>
+  <body>
+    <section>
+      <h2>Choose Panel</h2>
+      <ul id="button-load-list">
+        <li>
+          <button class="button-load" data-htmlname="sliders-pred" data-contanimal="true">PredatorData</button>
+        </li>
+        <li>
+          <button class="button-load" data-htmlname="sliders-prey" data-contanimal="true">PreyData</button>
+        </li>
+        <li>
+          <button class="button-load" data-htmlname="sliders-competitor" data-contanimal="true">CompData</button>
+        </li>
+      </ul>
+    </section>
+    <section id="animalpanel">
+      <div>
+        <ul>
+          <li>
+            <div class="slider-field">
+              <label for="strength">
+                <span class="atrlabelname">Strength</span>
+                <span id="readout-strength"><?= animalValues.strength ?></span>
+              </label>
+              <input id="strength" type="range" min="1" max="500" step="1" data-key="strength" value="<?= animalValues.strength ?>">
+            </div>
+          </li>
+          <li>
+            <div class="slider-field">
+              <label for="constitution">
+                <span class="atrlabel">Constitution</span>
+                <span id="readout-constitution"><?= animalValues.constitution ?></span>
+              </label> 
+              <input id="constitution" type="range" min="1" max="500" step="1" data-key="constitution" value="<?= animalValues.constitution ?>" >
+            </div>
+          </li>
+          <li>
+            <div class="slider-field">
+              <label for="agility">
+                <span class="atrlabel">Agility</span>
+                <span id="readout-agility"><?= animalValues.agility ?></span>
+              </label> 
+              <input id="agility" type="range" min="1" max="500" step="1" data-key="agility" value="<?= animalValues.agility ?>">
+            </div>
+          </li>
+          <li>
+            <div class="slider-field">
+              <label for="senses">
+                <span>Senses</span>
+                <span id="readout-senses"><?= animalValues.senses ?></span>
+              </label> 
+              <input id="senses" type="range" min="1" max="500" step="1" data-key="senses" value="<?= animalValues.senses ?>">
+            </div>
+          </li>
+          <li>
+            <div class="slider-field">
+              <label for="overcrowding">
+                <span>Overcrowding</span>
+                <span id="readout-overcrowding"><?= animalValues.overcrowding ?></span>
+              </label>
+              <input id="overcrowding" type="range" min="1" max="500" step="1" data-key="overcrowding" value="<?= animalValues.overcrowding ?>">
+            </div> 
+          </li>
+          <li>
+            <div class="slider-field">
+              <label for="nursery">
+                <span>Nursery</span>
+                <span id="readout-nursery"><?=animalValues.nursery?></span>
+              </label>
+              <input id="nursery" type="range" min="1" max="500" step="1" data-key="nursery" value="<?= animalValues.nursery?>" >
+            </div> 
+          </li>
+          <li>
+            <div class="slider-field">
+              <label for="mouthpred">
+                <span>Mouth Pred</span>
+                <span id="readout-mouthpred"><?= animalValues.mouthpred ?></span>
+              </label> 
+              <input id="mouthpred" type="range" min="1" max="500" step="1" data-key="mouthpred" value="<?= animalValues.mouthpred?>">
+            </div>
+          </li>
+          <li>
+            <div class="slider-field">
+              <label for="camuflage">
+                <span>Camuflage</span>
+                <span id="readout-camuflage"><?= animalValues.camuflage ?></span>
+              </label> 
+              <input id="camuflage" type="range" min="1" max="500" step="1" data-key="camuflage" value="<?= animalValues.camuflage?>">
+            </div>
+          </li>
+          <li>
+            <div class="slider-field">
+            <label for="venom">
+              <span>Venom</span>
+              <span id="readout-venom"><?= animalValues.venom ?></span>
+            </label> 
+            <input id="venom" type="range" min="1" max="500" step="1" data-key="venom" value="<?= animalValues.venom?>">
+            </div>
+          </li>
+            <li>
+              <div class="slider-field">
+                <label for="pack">
+                  <span>Pack</span>
+                  <span id="readout-pack"><?= animalValues.pack ?></span>
+                </label> 
+                <input id="pack" type="range" min="1" max="500" step="1" data-key="pack" value="<?= animalValues.pack?>">
+              </div>
+          </li>
+          <li>
+            <div class="slider-field">
+              <label for="distancefromprey">
+                <span>Distance from Prey</span>
+                <span id="readout-distancefromprey"><?= animalValues.distancefromprey ?></span>
+              </label> 
+              <input id="distancefromprey" type="range" min="1" max="500" step="1" data-key="distancefromprey" value="<?= animalValues.distancefromprey?>">
+            </div>
+            <li>
+              <div class="slider-field">
+                <label for="size">
+                  <span>Size</span>
+                  <span id="readout-size"><?= animalValues.size ?></span>
+                </label> 
+                <input id="size" type="range" min="1" max="500" step="1" data-key="size" value="<?= animalValues.size?>">
+              </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <div id="status">--</div>
+    <section id="addedpanel">
+      <div id='viewandnextprev'>
+          <h3 id=header hidden></h3>
+          <button id="prevpage" class="arrowbutton" hidden>🡐</button>
+          <button id="nextpage" class="arrowbutton" hidden>🡒</button>
+        <div id="view">--
+        </div>
+      </div>
+    </section>
+
+    <section id="controls">
+      <button id="cancelBtn" disabled>Annulla</button>
+      <button id="applyBtn" disabled>Applica</button>
+    </section>
+
+    <script>
+      
+    // local state: takes into account the patch { key: value } applied at click
+    let stateOther = {
+      panelType: null,   // "predator" | "prey" | "animal"
+      indices: [],       // es. [1,2,3]
+      pos: 0,            // position in indices
+      busy: false,
+      values: {},        // { key: value } read from sheet
+      original: {}, 
+      modifiedKeys: new Set()
+    };
+
+    const stateAnimal = {
+      panelType: "animal",
+      values: {},       // valori correnti degli attributi Animal
+      original: {},     // valori originali iniziali per confronto
+      modifiedKeys: new Set()
+    };
+
+
+
+    const prevBtn = document.getElementById("prevpage");
+    const nextBtn = document.getElementById("nextpage");
+    const statusEl = document.getElementById("status");
+    const viewEl   = document.getElementById("view");
+    const headerEl = document.getElementById("header");
+    const applyBtn  = document.getElementById("applyBtn");
+    const cancelBtn = document.getElementById("cancelBtn");
+
+
+    const buttonsload=Array.from(document.querySelectorAll(".button-load"));
+    //let buttonMap=new Map();      
+    document.querySelectorAll(".button-load").forEach(btn => {
+      if (btn.dataset.bound) return;         // this is to avoid double binds.
+      btn.dataset.bound = "1";
+
+     btn.addEventListener("click", () => {
+        const htmlname = btn.dataset.htmlname;
+        const type = (htmlname === "sliders-pred") ? "predator" :
+                    (htmlname === "sliders-prey") ? "prey" :
+                    (htmlname === "sliders-competitor") ? "competitor" : "animal";
+        if (type === "animal") { //if future extensions of animal panel
+          return;
+        }
+        // initializes a new state for the type of panel selected
+        stateOther.panelType = type;
+        stateOther.indices = [];
+        stateOther.pos = 0;
+        stateOther.values = {};
+        stateOther.original = {};
+        stateOther.busy= false;
+        stateOther.modifiedKeys = new Set();
+        
+        // loading of the fragment HTML.
+        google.script.run.withSuccessHandler(html => {
+            renderPanel(html);
+            bootstrapPanel();
+        }).includePanel(htmlname);
+      });
+    });
+
+   applyBtn.addEventListener("click", () => {
+      if (stateAnimal.modifiedKeys.size === 0 && stateOther.modifiedKeys.size === 0) return;
+      setBusy(true);
+      showStatus("Saving...");
+      //firstly it saves the animal changes if present
+      const saveAnimal = () => {
+        return new Promise((resolve, reject) => {
+          if (stateAnimal.modifiedKeys.size === 0) { 
+            resolve(); 
+          } else {
+            google.script.run
+              .withSuccessHandler(() => resolve())
+              .withFailureHandler(err => reject(new Error("Errore salvataggio Animal: " + err.message)))
+              .setEntityValues("animal", null, stateAnimal.values);
+          }
+        });
+      };
+      //then it saves the other type changes if present.
+      const saveOther = () => {
+        return new Promise((resolve, reject) => {
+          if (stateOther.modifiedKeys.size === 0) {
+            resolve();
+          } else {
+            const entityIndex = (stateOther.panelType && stateOther.panelType !== "animal") 
+                                ? stateOther.indices[stateOther.pos] : null;
+            google.script.run
+              .withSuccessHandler(() => resolve())
+              .withFailureHandler(err => reject(new Error("Errore salvataggio dati " + stateOther.panelType + ": " + err.message)))
+              .setEntityValues(stateOther.panelType, entityIndex, stateOther.values);
+          }
+        });
+      };
+      // Executes in sequence the promises
+      saveAnimal().then(saveOther).then(() => {
+        //If success: updates the original values and empties the modifiedKeys for both.
+        stateAnimal.original = { ...stateAnimal.values };
+        stateAnimal.modifiedKeys.clear();
+        stateOther.original = { ...stateOther.values };
+        stateOther.modifiedKeys.clear();
+        updateSaveCancelButtons();
+        setBusy(false);
+        showStatus("Changes Saved.");
+      }).catch(error => {
+        setBusy(false);
+        showStatus(error.message);
+      });
+    });
+
+  cancelBtn.addEventListener("click", () => {
+    if (stateAnimal.modifiedKeys.size === 0 && stateOther.modifiedKeys.size === 0) return;
+    
+    // Restores the sliders of animal with the ones inside original.
+    document.querySelectorAll('#animalpanel input[type="range"][data-key]').forEach(input => {
+      const key = input.dataset.key;
+      if (stateAnimal.original.hasOwnProperty(key)) {
+        input.value = stateAnimal.original[key];
+        const ro = document.querySelector('#readout-' + key);
+        if (ro) ro.textContent = stateAnimal.original[key];
+        stateAnimal.values[key] = stateAnimal.original[key];
+      }
+    });
+
+    // Restores the sliders of the other panel with the ones inside original.
+    document.querySelectorAll('#view input[type="range"][data-key]').forEach(input => {
+      const key = input.dataset.key;
+      if (stateOther.original.hasOwnProperty(key)) {
+        input.value = stateOther.original[key];
+        const ro = document.querySelector('#view #readout-' + key);
+        if (ro) ro.textContent = stateOther.original[key];
+        stateOther.values[key] = stateOther.original[key];
+      }
+    });
+    
+    // empties the set of changes and disables the buttons.
+    stateAnimal.modifiedKeys.clear();
+    stateOther.modifiedKeys.clear();
+    updateSaveCancelButtons();
+    showStatus("Changes Canceled.");
+  });
+
+
+        
+    // ---- navigation between different predators/preys/competitors ----
+    if (prevBtn && !prevBtn.dataset.bound) {
+      prevBtn.dataset.bound = "1";
+      prevBtn.addEventListener("click", () => {
+        if (stateOther.pos > 0) {
+          stateOther.pos--;
+          loadCurrentIndex();
+        }
+      });
+    }
+    if (nextBtn && !nextBtn.dataset.bound) {
+      nextBtn.dataset.bound = "1";
+      nextBtn.addEventListener("click", () => {
+        if (stateOther.pos < stateOther.indices.length - 1) {
+          stateOther.pos++;
+          loadCurrentIndex();
+        }
+      });
+    }
+
+    // ---- bootstrap: looks at how many indices are there and load the first ----
+    function bootstrapPanel() {
+      showStatus("Loading indices…");
+      google.script.run
+        .withSuccessHandler(info => {
+          if (!info || !Array.isArray(info.indices) || info.indices.length === 0) {
+            stateOther.indices = [];
+            setNavDisabled(true, true);
+            showStatus("Nessuna entry trovata.");
+            setBusy(false);
+            return;
+          }
+          stateOther.indices = info.indices;   // ex. [1,2,3] for predator/prey/competitor
+          stateOther.pos = 0;
+          loadCurrentIndex();
+        })
+        .withFailureHandler(err => {
+          setBusy(false);
+          showStatus("Errore getGroupInfo: " + err.message);
+        })
+        .getGroupInfo(stateOther.panelType);  //server-side
+    }
+
+    // ---- load values based on panelType + current index ----
+    function loadCurrentIndex() {
+      const index = stateOther.indices[stateOther.pos];      
+      showStatus(`Loading values… (${stateOther.panelType} ${index ?? ""})`);
+      setBusy(true);
+
+      google.script.run
+        .withSuccessHandler(values => {
+          stateOther.values = values || {};
+          stateOther.original = { ...stateOther.values };    //saves a copy that is independent from the original values
+          stateOther.modifiedKeys = new Set();              // set to track changed keys.
+          applyValuesToSlidersIn('#view', stateOther.values, stateOther); 
+          updateHeader();
+          updateNav();
+          setBusy(false);
+          showStatus("");
+        })
+        .withFailureHandler(err => {
+          setBusy(false);
+          showStatus("Errore getEntityValues: " + err.message);
+        })
+        .getEntityValues(stateOther.panelType, index);  //server-side
+    }
+
+        // fill stateAnimal with the values already present from the templating.
+    document.querySelectorAll('#animalpanel input[type="range"][data-key]').forEach(input => {
+      const key = input.dataset.key;
+      const val = Number(input.value);
+      stateAnimal.values[key] = val;
+      stateAnimal.original[key] = val;
+    });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const root = document.querySelector('#animalpanel');
+    if (!root) return;
+
+    // initialize only the state of the animal.
+    stateAnimal.values = {};
+    stateAnimal.original = {};
+    stateAnimal.modifiedKeys = new Set();
+
+    root.querySelectorAll('input[type="range"][data-key]').forEach(input => {
+      const key = input.dataset.key;
+      const v = Number(input.value);
+      stateAnimal.values[key] = v;
+      stateAnimal.original[key] = v;
+    });
+    //connect the slider of animalpanel to their state.
+    applyValuesToSlidersIn('#animalpanel', stateAnimal.values, stateAnimal);
+    updateSaveCancelButtons();
+  });
+
+function applyValuesToSlidersIn(rootSelector, values, stateObj) {
+  const root = document.querySelector(rootSelector);
+  if (!root) return;
+  //applies the values on the sliders and the corresponding readout
+  root.querySelectorAll('input[type="range"][data-key]').forEach(input => {
+    const key = input.dataset.key;
+    // Se la chiave esiste in values, usa quel valore, altrimenti lascia invariato
+    const val = (values && Object.prototype.hasOwnProperty.call(values, key))
+                ? Number(values[key])
+                : Number(input.value);
+    input.value = val;
+    const ro = root.querySelector('#readout-' + key);
+    if (ro) ro.textContent = val;
+    // it adds an event to each slider so that when is it changed (.oninput) it changes the state (stateAnimal or stateOther)
+    // adding the new values and the modifiedKeys
+    input.oninput = () => {
+      const v = Number(input.value);
+      if (ro) ro.textContent = v;
+      stateObj.values[key] = v;
+      if (stateObj.original && stateObj.original[key] !== v) {
+        stateObj.modifiedKeys.add(key);
+      } else {
+        stateObj.modifiedKeys.delete(key);
+      }
+      updateSaveCancelButtons(); 
+    };
+  });
+}
+    // ---- render external fragment (sliders-pred, sliders-prey, sliders-competitor)
+    function renderPanel(html) {
+      viewEl.innerHTML = html;
+      // header opzionale
+      headerEl.hidden = false;
+    }
+
+  function updateHeader() {
+    if (!headerEl) return;
+
+    if (!stateOther.panelType) {
+      headerEl.textContent = "";
+      headerEl.hidden = true;
+      return;
+    }
+
+    headerEl.hidden = false;
+
+    const label = stateOther.panelType[0].toUpperCase() + stateOther.panelType.slice(1);
+    const idx = (stateOther.indices && stateOther.indices.length > 0)
+      ? ` #${stateOther.indices[stateOther.pos]}`
+      : "";
+
+    headerEl.textContent = `${label}${idx}`;
+  }
+
+    function updateNav() {
+      // If there's no external panel loaded then hide the arrows.
+      if (!stateOther.panelType || !stateOther.indices || stateOther.indices.length === 0) {
+        setNavDisabled(true, true, /*forceHide=*/true);
+        return;
+      }
+
+      const atFirst = stateOther.pos === 0;
+      const atLast  = stateOther.pos === stateOther.indices.length - 1;
+      setNavDisabled(atFirst, atLast);
+    }
+
+    function setNavDisabled(disPrev, disNext, forceHide) {
+      const busy = !!stateOther.busy;
+      const hide = forceHide || !stateOther.panelType || stateOther.indices.length <= 1;
+
+      if (prevBtn) {
+        prevBtn.disabled = !!disPrev || busy;
+        prevBtn.hidden = hide;
+      }
+      if (nextBtn) {
+        nextBtn.disabled = !!disNext || busy;
+        nextBtn.hidden = hide;
+      }
+    }
+
+    function setBusy(isBusy) {
+      stateOther.busy = !!isBusy;  // usato come flag globale di busy
+      document.body.classList.toggle('is-loading', stateOther.busy);
+      
+      // Disable all the slider (Animal + external panel)
+      document.querySelectorAll('input[type="range"][data-key]').forEach(el => {
+        el.disabled = stateOther.busy;
+      });
+
+      // Disable the menu button when it loads.
+      document.querySelectorAll('.button-load').forEach(bt => {
+        bt.disabled = stateOther.busy;
+      });
+
+      // update nav and buttons
+      updateNav();
+      updateSaveCancelButtons();
+    }
+
+function updateSaveCancelButtons() {
+  const hasChanges = (stateAnimal.modifiedKeys.size > 0) ||
+                     (stateOther.modifiedKeys && stateOther.modifiedKeys.size > 0);
+  if (applyBtn) applyBtn.disabled = !hasChanges || stateOther.busy;
+  if (cancelBtn) cancelBtn.disabled = !hasChanges || stateOther.busy;
+}
+
+    function showStatus(msg) {
+      if (statusEl) statusEl.textContent = msg;
+    }
+
+  </script>
+
+  </body>
+</html>
+
